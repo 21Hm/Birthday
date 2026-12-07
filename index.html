@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi cumpleaños · 18 de diciembre</title>
+<meta name="description" content="¡Estás invitado a mi cumpleaños! 18 de diciembre, 8:00 PM.">
+<meta property="og:title" content="¡Estás invitado a mi cumpleaños!">
+<meta property="og:description" content="18 de diciembre · 8:00 PM · Confírmame aquí">
+<meta property="og:image" content="invitacion.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: #000; color: #fff;
+    font-family: "Courier Prime", "Courier New", Courier, monospace;
+    line-height: 1.5; min-height: 100vh;
+    display: flex; justify-content: center;
+    padding: 40px 20px 64px;
+  }
+  main { width: 100%; max-width: 440px; }
+  img.inv { display: block; width: 100%; height: auto; border: 1px solid #222; }
+
+  .btn {
+    display: block; width: 100%; margin-top: 28px; padding: 16px;
+    background: #fff; color: #000; border: 1px solid #fff;
+    font-family: "Special Elite", "Courier New", monospace; font-size: 17px; letter-spacing: .12em; text-transform: uppercase;
+    cursor: pointer; transition: background .2s, color .2s;
+    -webkit-appearance: none; border-radius: 0;
+  }
+  .btn:hover { background: #000; color: #fff; }
+  .btn:disabled { opacity: .5; cursor: wait; }
+
+  .hidden { display: none !important; }
+  .fade { animation: fade .5s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .msg { margin-top: 0; }
+  .msg p { font-family: "Special Elite", "Courier New", monospace; font-size: 18px; margin-bottom: 16px; }
+  .msg ol { padding-left: 20px; }
+  .msg li { margin-bottom: 10px; color: #ddd; }
+
+  hr { border: 0; border-top: 1px solid #333; margin: 36px 0 28px; }
+
+  h2 {
+    font-family: "Special Elite", "Courier New", monospace; font-size: 14px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase;
+    color: #888; margin: 0 0 18px;
+  }
+  label.f { display: block; margin-bottom: 18px; font-size: 14px; color: #bbb; }
+  input[type=text] {
+    display: block; width: 100%; margin-top: 6px; padding: 10px 0;
+    background: transparent; color: #fff; border: 0; border-bottom: 1px solid #444;
+    font: inherit; font-size: 16px; outline: none; border-radius: 0;
+  }
+  input[type=text]:focus { border-bottom-color: #fff; }
+  input::placeholder { color: #555; }
+
+  label.chk { display: flex; gap: 12px; align-items: flex-start; margin: 22px 0 6px; cursor: pointer; font-size: 15px; }
+  label.chk input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .box {
+    flex: none; width: 20px; height: 20px; margin-top: 2px; border: 1px solid #fff;
+    display: grid; place-items: center; transition: background .15s;
+  }
+  .box::after { content: ""; width: 10px; height: 10px; background: #000; transform: scale(0); transition: transform .15s; }
+  label.chk input:checked + .box { background: #fff; }
+  label.chk input:checked + .box::after { transform: scale(1); }
+  label.chk input:focus-visible + .box { outline: 2px solid #888; outline-offset: 2px; }
+  .hint { font-size: 13px; color: #777; margin: 0 0 4px 32px; }
+
+  .error { color: #ff6b6b; font-size: 14px; margin-top: 16px; min-height: 1em; }
+
+  .done { text-align: center; margin-top: 40px; }
+  .done .big { font-family: "Special Elite", "Courier New", monospace; font-size: 28px; margin-bottom: 12px; }
+  .done p { color: #ccc; }
+</style>
+</head>
+<body>
+<main>
+  <img id="inv" class="inv" src="invitacion.jpg" alt="¡Estás invitado a mi cumpleaños! Privada Maruva Residencial, Villa 59. 18 de diciembre, 8:00 PM. Solo traer botana.">
+
+  <button id="siVoy" class="btn" type="button">Sí voy</button>
+
+  <section id="formSec" class="hidden">
+    <div class="msg">
+      <p>Si decides venir, voy a necesitar 3 cosas de ti:</p>
+      <ol>
+        <li>Mándame 3 canciones para Karaoke: tu canción favorita, una segunda opción y una canción de despecho.</li>
+        <li>Confírmame tu asistencia, para que nadie se quede afuera, ya que hay una caseta de seguridad.</li>
+        <li>Al menos un verso del mono de alambre, si lo cantas... no se vale enojarse.</li>
+      </ol>
+    </div>
+
+    <form id="form" novalidate>
+      <hr>
+      <h2>Tus datos</h2>
+      <label class="f">Tu nombre
+        <input type="text" id="nombre" autocomplete="name" maxlength="80" placeholder="¿Cómo te anoto?">
+      </label>
+      <label class="f">Tu canción favorita
+        <input type="text" id="favorita" maxlength="120" placeholder="Canción – Artista">
+      </label>
+      <label class="f">Tu segunda opción
+        <input type="text" id="opcion" maxlength="120" placeholder="Canción – Artista">
+      </label>
+      <label class="f">Tu canción de despecho
+        <input type="text" id="despecho" maxlength="120" placeholder="Canción – Artista">
+      </label>
+      <label class="chk">
+        <input type="checkbox" id="mono"><span class="box"></span>
+        <span>Sí, voy a cantar al menos un verso del mono de alambre</span>
+      </label>
+
+      <label class="chk">
+        <input type="checkbox" id="plus"><span class="box"></span>
+        <span>Voy a llevar a una persona más</span>
+      </label>
+      <p class="hint">Solo puedes llevar a una persona.</p>
+
+      <div id="plusSec" class="hidden">
+        <hr>
+        <h2>Tu acompañante</h2>
+        <label class="f">Nombre de tu acompañante
+          <input type="text" id="aNombre" maxlength="80" placeholder="Para anotarlo en la caseta">
+        </label>
+        <label class="f">Su canción favorita
+          <input type="text" id="aFavorita" maxlength="120" placeholder="Canción – Artista">
+        </label>
+        <label class="f">Su segunda opción
+          <input type="text" id="aOpcion" maxlength="120" placeholder="Canción – Artista">
+        </label>
+        <label class="f">Su canción de despecho
+          <input type="text" id="aDespecho" maxlength="120" placeholder="Canción – Artista">
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="aMono"><span class="box"></span>
+          <span>También va a cantar al menos un verso del mono de alambre</span>
+        </label>
+      </div>
+
+      <p id="error" class="error" role="alert"></p>
+      <button id="enviar" class="btn" type="submit">Enviar confirmación</button>
+    </form>
+  </section>
+
+  <section id="doneSec" class="done hidden">
+    <p class="big">¡Recibí tu confirmación!</p>
+    <p id="doneTxt">Te espero en mi fiesta.</p>
+  </section>
+</main>
+
+<script>
+  // ⚙️ Pega aquí la URL de tu Apps Script (termina en /exec)
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBJYbwQdNFcAeCA-PzUFiI0fAYdwkblAVqULgg3vR_eZn1JVH1X8Zu0yc6v0oYbmRZ/exec";
+
+  const $ = id => document.getElementById(id);
+  const val = id => $(id).value.trim();
+
+  $("siVoy").addEventListener("click", () => {
+    $("siVoy").classList.add("hidden");
+    $("inv").classList.add("hidden");
+    $("formSec").classList.remove("hidden");
+    $("formSec").classList.add("fade");
+    window.scrollTo(0, 0);
+  });
+
+  $("plus").addEventListener("change", e => {
+    $("plusSec").classList.toggle("hidden", !e.target.checked);
+    if (e.target.checked) $("plusSec").classList.add("fade");
+  });
+
+  $("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const err = $("error");
+    err.textContent = "";
+
+    const yo = {
+      nombre: val("nombre"), favorita: val("favorita"),
+      opcion: val("opcion"), despecho: val("despecho"), mono: $("mono").checked
+    };
+    if (!yo.nombre) return fail("Necesito tu nombre para anotarte en la caseta.", "nombre");
+    if (!yo.favorita && !yo.opcion && !yo.despecho)
+      return fail("Mándame al menos una canción para el karaoke.", "favorita");
+
+    let acompanante = null;
+    if ($("plus").checked) {
+      acompanante = {
+        nombre: val("aNombre"), favorita: val("aFavorita"),
+        opcion: val("aOpcion"), despecho: val("aDespecho"), mono: $("aMono").checked
+      };
+      if (!acompanante.nombre) return fail("Necesito el nombre de tu acompañante para la caseta.", "aNombre");
+      if (!acompanante.favorita && !acompanante.opcion && !acompanante.despecho)
+        return fail("Tu acompañante también tiene que mandarme al menos una canción.", "aFavorita");
+    }
+
+    const btn = $("enviar");
+    btn.disabled = true; btn.textContent = "Enviando…";
+    try {
+      const r = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" }, // evita bloqueo CORS
+        body: JSON.stringify({ invitado: yo, acompanante })
+      });
+      const data = await r.json();
+      if (!data.ok) throw new Error(data.error || "error");
+
+      const nombre = yo.nombre.split(" ")[0];
+      $("doneTxt").textContent = acompanante
+        ? `Gracias, ${nombre}. Ya los anoté a ti y a ${acompanante.nombre}. Te espero en mi fiesta.`
+        : `Gracias, ${nombre}. Ya te anoté. Te espero en mi fiesta.`;
+      $("formSec").classList.add("hidden");
+      $("doneSec").classList.remove("hidden");
+      $("doneSec").classList.add("fade");
+      $("inv").classList.remove("hidden");
+      $("inv").classList.add("fade");
+      window.scrollTo(0, 0);
+    } catch (x) {
+      btn.disabled = false; btn.textContent = "Enviar confirmación";
+      err.textContent = "No pude recibir tu confirmación. Revisa tu conexión e inténtalo otra vez.";
+    }
+
+    function fail(msg, focusId) {
+      err.textContent = msg;
+      $(focusId).focus();
+    }
+  });
+</script>
+</body>
+</html>
