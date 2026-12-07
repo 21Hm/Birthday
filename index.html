@@ -199,13 +199,23 @@
     const btn = $("enviar");
     btn.disabled = true; btn.textContent = "Enviando…";
     try {
+      // Google guarda los datos y luego responde con una redirección lenta.
+      // No esperamos esa redirección: en cuanto llega, los datos ya están guardados.
+      const ctrl = new AbortController();
+      const limite = setTimeout(() => ctrl.abort(), 25000);
       const r = await fetch(SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" }, // evita bloqueo CORS
-        body: JSON.stringify({ invitado: yo, acompanante })
+        body: JSON.stringify({ invitado: yo, acompanante }),
+        redirect: "manual",
+        keepalive: true,
+        signal: ctrl.signal
       });
-      const data = await r.json();
-      if (!data.ok) throw new Error(data.error || "error");
+      clearTimeout(limite);
+      if (r.type !== "opaqueredirect") {
+        const data = await r.json();
+        if (!data.ok) throw new Error(data.error || "error");
+      }
 
       const nombre = yo.nombre.split(" ")[0];
       $("doneTxt").textContent = acompanante
